@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-(_ha1ujsqa*u))j2ra9i!6sla37n2-s7g4w%e1%^c%x$&(b$d)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["mscrm.onrender.com"]
 
 
 # Application definition
@@ -48,8 +48,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 ROOT_URLCONF = 'CRM.urls'
 
 TEMPLATES = [
