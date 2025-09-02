@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM - Client List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+  <div class="max-w-6xl mx-auto relative mb-4">
+    <!-- Centered Heading -->
+    <h1 class="text-2xl font-bold text-center">Client List</h1>
+
+    <!-- Buttons at right -->
+    <div class="absolute right-0 top-0">
+      <a href="{% url 'client_create' %}" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">+ NEW</a>
+      <a href="{% url 'export_excel' %}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">⬇ Excel</a>
+    </div>
+  </div>
+
+ <div class="max-w-6xl mx-auto mb-6">
+  <div class="overflow-x-auto rounded-xl shadow-lg">
+    <table class="w-full border-collapse bg-white text-left text-sm text-gray-700">
+      <!-- Table Head -->
+      <thead class="bg-gradient-to-r from-green-500 to-green-600 text-white sticky top-0">
+        <tr>
+          <th class="px-4 py-3">S.No</th>
+          <th class="px-4 py-3">Client Name</th>
+          <th class="px-4 py-3">Item Name</th>
+          <th class="px-4 py-3">Phone No</th>
+          <th class="px-4 py-3">Start Date</th>
+          <th class="px-4 py-3">End Date</th>
+          <th class="px-4 py-3">Amount</th>
+          <th class="px-4 py-3 text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <!-- Table Body -->
+      <tbody class="divide-y divide-gray-200">
+        {% for client in clients %}
+        <tr class="hover:bg-gray-50 transition duration-200">
+          <td class="px-4 py-3 font-medium text-gray-900">{{ forloop.counter }}</td>
+          <td class="px-4 py-3">{{ client.client_name }}</td>
+          <td class="px-4 py-3">{{ client.item_name }}</td>
+          <td class="px-4 py-3">{{ client.phone_number }}</td>
+          <td class="px-4 py-3">{{ client.start_date }}</td>
+          <td class="px-4 py-3">{{ client.end_date }}</td>
+          <td class="px-4 py-3 font-semibold text-green-600">₹{{ client.amount }}</td>
+          <td class="px-4 py-3 flex justify-center space-x-3">
+            <!-- Edit Button -->
+            <a href="{% url 'client_edit' client.pk %}" 
+               class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition">
+              ✏️ Edit
+            </a>
+            <!-- Delete Button -->
+            <a href="{% url 'client_delete' client.pk %}" 
+               class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition">
+              🗑 Delete
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center py-6 text-gray-500">No clients found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
